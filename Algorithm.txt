@@ -1,0 +1,19 @@
+Algorithm Design (Step-by-Step)
+
+Step 1: Start the program.
+Step 2: Initialize variables for PatientName, Location, EmergencyType, SeverityLevel, and IsDispatched (set to False).
+Step 3: Display a prompt asking the user to enter the emergency details.
+Step 4: Receive and store the input data into the respective variables.
+Step 5: Evaluate SeverityLevel.
+
+· If SeverityLevel is "High", set DispatchPriority to "Immediate".
+· Else, set DispatchPriority to "Standard".
+  Step 6: Search the database for an available health worker near the Location.
+  Step 7: If an available worker is found:
+· Assign the worker to the case.
+· Set IsDispatched to True.
+· Output a confirmation message with the worker's details.
+  Step 8: If no worker is found:
+· Loop: Check for available workers in surrounding areas up to 3 times.
+· If still not found, output a message directing the user to call the national emergency line.
+  Step 9: End the program.
