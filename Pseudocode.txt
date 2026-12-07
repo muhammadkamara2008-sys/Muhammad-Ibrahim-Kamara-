@@ -1,0 +1,49 @@
+Pseudocode
+
+```text
+START
+// Define variables and constants
+CONSTANT MAX_SEARCH_ATTEMPTS = 3
+DECLARE PatientName AS STRING
+DECLARE Location AS STRING
+DECLARE EmergencyType AS STRING
+DECLARE SeverityLevel AS STRING
+DECLARE DispatchPriority AS STRING
+DECLARE IsDispatched AS BOOLEAN
+DECLARE WorkerFound AS BOOLEAN
+DECLARE AttemptCounter AS INTEGER
+
+IsDispatched = FALSE
+WorkerFound = FALSE
+AttemptCounter = 0
+
+// Input Phase
+PRINT "Enter Patient Name:"
+INPUT PatientName
+PRINT "Enter Location:"
+INPUT Location
+PRINT "Enter Emergency Type:"
+INPUT EmergencyType
+PRINT "Enter Severity Level (High/Low):"
+INPUT SeverityLevel
+
+// Processing Phase - Triage Function
+CALL Triage(SeverityLevel) RETURNING DispatchPriority
+
+// Decision and Repetition Structure
+WHILE WorkerFound == FALSE AND AttemptCounter < MAX_SEARCH_ATTEMPTS DO
+    CALL FindNearestWorker(Location) RETURNING WorkerFound
+    IF WorkerFound == TRUE THEN
+        IsDispatched = TRUE
+        PRINT "SUCCESS: Worker dispatched to " + Location
+    ELSE
+        AttemptCounter = AttemptCounter + 1
+        PRINT "No worker found in immediate area. Retrying..."
+    END IF
+END WHILE
+
+// Final Output Phase
+IF IsDispatched == TRUE THEN
+    PRINT "Emergency Alert resolved. Help is on the way."
+ELSE
+    PRINT "CRITICAL: No workers available. Please call 999."
